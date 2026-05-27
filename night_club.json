@@ -1,0 +1,1698 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+      "title": "FastAPI",
+      "version": "0.1.0"
+    },
+    "paths": {
+      "/api/login": {
+        "post": {
+          "tags": [
+            "Authentication Management"
+          ],
+          "summary": "Authenticate User",
+          "operationId": "user_login_api_login_post",
+          "requestBody": {
+            "content": {
+              "application/x-www-form-urlencoded": {
+                "schema": {
+                  "$ref": "#/components/schemas/Body_user_login_api_login_post"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/LoginResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/refresh/": {
+        "get": {
+          "tags": [
+            "Authentication Management"
+          ],
+          "summary": "Refresh Access Token",
+          "operationId": "verify_refresh_token_route_api_refresh__get",
+          "parameters": [
+            {
+              "name": "refresh_token",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Refresh Token"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RefreshTokenResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/org/login": {
+        "post": {
+          "tags": [
+            "Authentication Management"
+          ],
+          "summary": "Authenticate Organization User",
+          "operationId": "login_organization_user_api_org_login_post",
+          "requestBody": {
+            "content": {
+              "application/x-www-form-urlencoded": {
+                "schema": {
+                  "$ref": "#/components/schemas/Body_login_organization_user_api_org_login_post"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/OrganizationLoginResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/org/refresh/": {
+        "get": {
+          "tags": [
+            "Authentication Management"
+          ],
+          "summary": "Refresh Access Token",
+          "operationId": "verify_org_refresh_token_route_api_org_refresh__get",
+          "parameters": [
+            {
+              "name": "refresh_token",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Refresh Token"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RefreshTokenResponse"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/user/graphql": {
+        "get": {
+          "tags": [
+            "Authentication Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_user_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "Authentication Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_user_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/auth/user/graphql": {
+        "get": {
+          "tags": [
+            "Authentication Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_auth_user_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        },
+        "post": {
+          "tags": [
+            "Authentication Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_auth_user_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        }
+      },
+      "/api/org/user/graphql": {
+        "get": {
+          "tags": [
+            "Organizations & Location Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_org_user_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "Organizations & Location Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_org_user_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/org/graphql": {
+        "get": {
+          "tags": [
+            "Organizations & Location Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_org_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        },
+        "post": {
+          "tags": [
+            "Organizations & Location Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_org_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        }
+      },
+      "/api/user/subscription/graphql": {
+        "get": {
+          "tags": [
+            "Subscription Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_user_subscription_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        },
+        "post": {
+          "tags": [
+            "Subscription Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_user_subscription_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        }
+      },
+      "/api/org/subscription/graphql": {
+        "get": {
+          "tags": [
+            "Subscription Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_org_subscription_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        },
+        "post": {
+          "tags": [
+            "Subscription Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_org_subscription_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        }
+      },
+      "/api/org/accesscontrol/graphql": {
+        "get": {
+          "tags": [
+            "Access Control Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_org_accesscontrol_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        },
+        "post": {
+          "tags": [
+            "Access Control Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_org_accesscontrol_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        }
+      },
+      "/api/org/dashboard/graphql": {
+        "get": {
+          "tags": [
+            "Dashboard Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_org_dashboard_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        },
+        "post": {
+          "tags": [
+            "Dashboard Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_org_dashboard_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        }
+      },
+      "/api/user/event/graphql": {
+        "get": {
+          "tags": [
+            "Events Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_user_event_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        },
+        "post": {
+          "tags": [
+            "Events Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_user_event_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        }
+      },
+      "/api/org/event/graphql": {
+        "get": {
+          "tags": [
+            "Events Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_org_event_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        },
+        "post": {
+          "tags": [
+            "Events Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_org_event_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        }
+      },
+      "/api/user/table/graphql": {
+        "get": {
+          "tags": [
+            "Tables Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_user_table_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        },
+        "post": {
+          "tags": [
+            "Tables Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_user_table_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        }
+      },
+      "/api/org/table/graphql": {
+        "get": {
+          "tags": [
+            "Tables Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_org_table_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        },
+        "post": {
+          "tags": [
+            "Tables Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_org_table_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        }
+      },
+      "/api/user/chat/graphql": {
+        "get": {
+          "tags": [
+            "Support Chat Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_user_chat_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        },
+        "post": {
+          "tags": [
+            "Support Chat Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_user_chat_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        }
+      },
+      "/api/org/chat/graphql": {
+        "get": {
+          "tags": [
+            "Support Chat Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_org_chat_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        },
+        "post": {
+          "tags": [
+            "Support Chat Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_org_chat_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        }
+      },
+      "/api/user/ticket/graphql": {
+        "get": {
+          "tags": [
+            "Support Ticket Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_user_ticket_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        },
+        "post": {
+          "tags": [
+            "Support Ticket Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_user_ticket_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        }
+      },
+      "/api/org/ticket/graphql": {
+        "get": {
+          "tags": [
+            "Support Ticket Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_org_ticket_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        },
+        "post": {
+          "tags": [
+            "Support Ticket Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_org_ticket_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        }
+      },
+      "/api/user/reservation/graphql": {
+        "get": {
+          "tags": [
+            "Reservation Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_user_reservation_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        },
+        "post": {
+          "tags": [
+            "Reservation Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_user_reservation_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        }
+      },
+      "/api/org/reservation/graphql": {
+        "get": {
+          "tags": [
+            "Reservation Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_org_reservation_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        },
+        "post": {
+          "tags": [
+            "Reservation Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_org_reservation_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        }
+      },
+      "/api/org/settings/graphql": {
+        "get": {
+          "tags": [
+            "Settings Management"
+          ],
+          "summary": "Handle Http Get",
+          "operationId": "handle_http_get_api_org_settings_graphql_get",
+          "responses": {
+            "200": {
+              "description": "The GraphiQL integrated development environment.",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found if GraphiQL or query via GET are not enabled."
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        },
+        "post": {
+          "tags": [
+            "Settings Management"
+          ],
+          "summary": "Handle Http Post",
+          "operationId": "handle_http_post_api_org_settings_graphql_post",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {
+  
+                  }
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "OAuth2PasswordBearer": []
+            }
+          ]
+        }
+      },
+      "/": {
+        "get": {
+          "summary": "Root",
+          "operationId": "root__get",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "text/html": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "Body_login_organization_user_api_org_login_post": {
+          "properties": {
+            "grant_type": {
+              "type": "string",
+              "pattern": "password",
+              "title": "Grant Type"
+            },
+            "username": {
+              "type": "string",
+              "format": "email",
+              "title": "Username"
+            },
+            "password": {
+              "type": "string",
+              "title": "Password"
+            },
+            "scope": {
+              "type": "string",
+              "title": "Scope",
+              "default": ""
+            },
+            "client_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Client Id"
+            },
+            "client_secret": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Client Secret"
+            },
+            "registration_token": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Registration Token"
+            },
+            "admin": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Admin",
+              "default": false
+            }
+          },
+          "type": "object",
+          "required": [
+            "username",
+            "password"
+          ],
+          "title": "Body_login_organization_user_api_org_login_post"
+        },
+        "Body_user_login_api_login_post": {
+          "properties": {
+            "grant_type": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "password"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Grant Type"
+            },
+            "username": {
+              "type": "string",
+              "title": "Username"
+            },
+            "password": {
+              "type": "string",
+              "title": "Password"
+            },
+            "scope": {
+              "type": "string",
+              "title": "Scope",
+              "default": ""
+            },
+            "client_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Client Id"
+            },
+            "client_secret": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Client Secret"
+            }
+          },
+          "type": "object",
+          "required": [
+            "username",
+            "password"
+          ],
+          "title": "Body_user_login_api_login_post"
+        },
+        "HTTPValidationError": {
+          "properties": {
+            "detail": {
+              "items": {
+                "$ref": "#/components/schemas/ValidationError"
+              },
+              "type": "array",
+              "title": "Detail"
+            }
+          },
+          "type": "object",
+          "title": "HTTPValidationError"
+        },
+        "LoginResponse": {
+          "properties": {
+            "access_token": {
+              "type": "string",
+              "title": "Access Token"
+            },
+            "token_type": {
+              "type": "string",
+              "title": "Token Type",
+              "default": "bearer"
+            },
+            "refresh_token": {
+              "type": "string",
+              "title": "Refresh Token"
+            },
+            "user_data": {
+              "$ref": "#/components/schemas/UserData"
+            }
+          },
+          "type": "object",
+          "required": [
+            "access_token",
+            "refresh_token",
+            "user_data"
+          ],
+          "title": "LoginResponse"
+        },
+        "OrganizationLocationSchema": {
+          "properties": {
+            "location_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location Name"
+            },
+            "profile_image": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Profile Image"
+            },
+            "profile_background_image": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Profile Background Image"
+            },
+            "email": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Email"
+            },
+            "phone_number": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Phone Number"
+            },
+            "genre": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Genre"
+            },
+            "dress_code": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dress Code"
+            },
+            "music_type": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Music Type"
+            },
+            "address": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Address"
+            },
+            "city": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "City"
+            },
+            "state": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State"
+            },
+            "zip_code": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Zip Code"
+            },
+            "country": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Country"
+            }
+          },
+          "type": "object",
+          "title": "OrganizationLocationSchema"
+        },
+        "OrganizationLoginResponse": {
+          "properties": {
+            "access_token": {
+              "type": "string",
+              "title": "Access Token"
+            },
+            "token_type": {
+              "type": "string",
+              "title": "Token Type",
+              "default": "bearer"
+            },
+            "refresh_token": {
+              "type": "string",
+              "title": "Refresh Token"
+            },
+            "organization_locations": {
+              "$ref": "#/components/schemas/OrganizationLocationSchema"
+            }
+          },
+          "type": "object",
+          "required": [
+            "access_token",
+            "refresh_token",
+            "organization_locations"
+          ],
+          "title": "OrganizationLoginResponse"
+        },
+        "RefreshTokenResponse": {
+          "properties": {
+            "access_token": {
+              "type": "string",
+              "title": "Access Token"
+            },
+            "token_type": {
+              "type": "string",
+              "title": "Token Type",
+              "default": "bearer"
+            },
+            "refresh_token": {
+              "type": "string",
+              "title": "Refresh Token"
+            }
+          },
+          "type": "object",
+          "required": [
+            "access_token",
+            "refresh_token"
+          ],
+          "title": "RefreshTokenResponse"
+        },
+        "UserData": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            },
+            "profile_picture": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Profile Picture"
+            },
+            "username": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Username"
+            },
+            "first_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "First Name"
+            },
+            "last_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Last Name"
+            },
+            "email": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "email"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Email"
+            },
+            "phone": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Phone"
+            },
+            "gender": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Gender"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "title": "UserData"
+        },
+        "ValidationError": {
+          "properties": {
+            "loc": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "type": "array",
+              "title": "Location"
+            },
+            "msg": {
+              "type": "string",
+              "title": "Message"
+            },
+            "type": {
+              "type": "string",
+              "title": "Error Type"
+            }
+          },
+          "type": "object",
+          "required": [
+            "loc",
+            "msg",
+            "type"
+          ],
+          "title": "ValidationError"
+        }
+      },
+      "securitySchemes": {
+        "OAuth2PasswordBearer": {
+          "type": "oauth2",
+          "flows": {
+            "password": {
+              "scopes": {
+  
+              },
+              "tokenUrl": "/api/auth/org/login"
+            }
+          }
+        }
+      }
+    }
+  }
